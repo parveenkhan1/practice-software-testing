@@ -17,4 +17,16 @@ test.describe('Login Feature', () => {
         await expect(page.locator('[data-test="page-title"]')).toContainText('My account');
     });
 
+    test('Login_withInvalidPassword_showsErrorMessage', async ({page}) => {
+        await page.goto('');
+
+        await page.locator('[data-test="nav-sign-in"]').click();
+
+        await page.locator('[data-test="email"]').fill('customer@practicesoftwaretesting.com');
+        await page.locator('[data-test="password"]').fill('definitely-wrong-password');
+        await page.locator('[data-test="login-submit"]').click();
+
+        await expect(page.locator('[data-test="login-error"]')).toContainText('Invalid email or password');
+    });
+
 });
